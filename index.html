@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporta Limpio | Sistema Ciudadano</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">SISTEMA DE REPORTE CIUDADANO </div>
+      <h1>Reporta la basura</h1>
+      <p>Reporte y seguimiento de puntos de acumulación de residuos.</p>
+    </div>
+    <button class="btn primary" onclick="document.getElementById('reportForm').scrollIntoView({behavior:'smooth'})">+ Nuevo reporte</button>
+  </header>
+
+  <main class="container">
+    <section class="stats">
+      <div class="stat"><span>Total</span><strong id="statTotal">0</strong></div>
+      <div class="stat"><span>Pendientes</span><strong id="statPending">0</strong></div>
+      <div class="stat"><span>En proceso</span><strong id="statProcess">0</strong></div>
+      <div class="stat"><span>Resueltos</span><strong id="statSolved">0</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Mapa interactivo</h2>
+          <p>Los marcadores representan reportes que tienen coordenadas GPS.</p>
+        </div>
+        <button class="btn" id="locateMapBtn">📍 Mi ubicación</button>
+      </div>
+      <div id="map"></div>
+      <p class="map-note">Mapa base: Esri World Street Map. El mapa necesita conexión a Internet para cargar las imágenes.</p>
+    </section>
+
+    <section class="card" id="reportForm">
+      <div class="section-head">
+        <div>
+          <h2>Nuevo reporte</h2>
+          <p>Registra la situación con evidencia y ubicación.</p>
+        </div>
+      </div>
+
+      <form id="form">
+        <div class="grid">
+          <label>Ubicación / referencia
+            <input id="location" required placeholder="Ej. Calle principal, frente al colmado">
+          </label>
+          <label>Tipo de residuo
+            <select id="type" required>
+              <option value="">Selecciona...</option>
+              <option>Basura doméstica</option>
+              <option>Plástico</option>
+              <option>Escombros</option>
+              <option>Residuos orgánicos</option>
+              <option>Vertedero improvisado</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <label>Nivel de prioridad
+            <select id="level" required>
+              <option value="">Selecciona...</option>
+              <option>Bajo</option>
+              <option>Medio</option>
+              <option>Alto</option>
+            </select>
+          </label>
+          <label>Descripción
+            <textarea id="description" required placeholder="Explica qué ocurre y por qué representa un problema."></textarea>
+          </label>
+        </div>
+
+        <div class="gps-box">
+          <div>
+            <strong>Ubicación GPS</strong>
+            <p id="gpsStatus">Todavía no se ha obtenido la ubicación.</p>
+            <input type="hidden" id="lat">
+            <input type="hidden" id="lng">
+          </div>
+          <button type="button" class="btn" id="gpsBtn">📍 Obtener GPS</button>
+        </div>
+
+        <label class="photo-label">Foto de evidencia
+          <input type="file" id="photo" accept="image/*" capture="environment">
+        </label>
+        <img id="preview" class="preview hidden" alt="Vista previa">
+
+        <button class="btn primary submit" type="submit">Guardar reporte</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Reportes registrados</h2>
+          <p>Filtra y cambia el estado de cada reporte.</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input id="filterText" placeholder="Buscar por ubicación o descripción">
+        <select id="filterType"><option value="">Todos los tipos</option></select>
+        <select id="filterStatus">
+          <option value="">Todos los estados</option>
+          <option>Pendiente</option>
+          <option>En proceso</option>
+          <option>Resuelto</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Fecha</th><th>Ubicación</th><th>Tipo</th><th>Prioridad</th><th>Estado</th><th>GPS</th><th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Análisis</h2>
+      <div class="analysis-grid">
+        <div><span>Prioridad alta</span><strong id="highCount">0</strong></div>
+        <div><span>Con GPS</span><strong id="gpsCount">0</strong></div>
+        <div><span>Tipo más reportado</span><strong id="topType">—</strong></div>
+        <div><span>Zona más reportada</span><strong id="topLocation">—</strong></div>
+      </div>
+      <div class="analysis-text" id="analysisText">
+        Registra varios reportes para identificar patrones, causas y puntos críticos.
+      </div>
+    </section>
+  </main>
+
+  <footer>Reporta Limpio · Prototipo académico de Pensamiento Crítico</footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
